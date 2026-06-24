@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Freno Charro — Catálogo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --forja:#2b2622;
+    --cuero:#7a4b26;
+    --maguey:#efe6d2;
+    --papel:#fbf7ee;
+    --oxido:#8c2f1e;
+    --oxido-dark:#6e2316;
+    --bronce:#9c7a3c;
+    --plata:#8a8276;
+    --line:#d8cdb4;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--maguey);
+    color:var(--forja);
+    font-family:'Work Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3{
+    font-family:'Bitter', serif;
+    margin:0;
+  }
+
+  .mono{
+    font-family:'IBM Plex Mono', monospace;
+  }
+
+  a{color:inherit;}
+
+  :focus-visible{
+    outline:2px solid var(--oxido);
+    outline-offset:3px;
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    background:var(--forja);
+    color:var(--maguey);
+    padding:22px clamp(20px,4vw,48px);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    border-bottom:4px solid var(--oxido);
+  }
+
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+
+  .brand-mark{
+    width:42px;
+    height:42px;
+    color:var(--bronce);
+    flex-shrink:0;
+  }
+
+  .brand-text h1{
+    font-size:clamp(20px,3vw,26px);
+    letter-spacing:0.01em;
+    color:var(--papel);
+  }
+
+  .brand-text p{
+    margin:2px 0 0;
+    font-size:13px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--bronce);
+  }
+
+  .cart-button{
+    background:transparent;
+    border:1px solid var(--bronce);
+    color:var(--papel);
+    border-radius:999px;
+    padding:10px 18px 10px 14px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    cursor:pointer;
+    font-family:'Work Sans', sans-serif;
+    font-size:14px;
+    transition:background 0.2s ease, border-color 0.2s ease;
+  }
+
+  .cart-button:hover{
+    background:rgba(156,122,60,0.18);
+    border-color:var(--papel);
+  }
+
+  .cart-button svg{width:20px;height:20px;}
+
+  .cart-count{
+    background:var(--oxido);
+    color:var(--papel);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    min-width:20px;
+    height:20px;
+    border-radius:999px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:0 5px;
+  }
+
+  /* ---------- Intro ---------- */
+  .intro{
+    padding:48px clamp(20px,4vw,48px) 8px;
+    max-width:760px;
+  }
+
+  .intro p{
+    font-size:16px;
+    line-height:1.6;
+    color:#564a3c;
+    margin:10px 0 0;
+  }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--oxido);
+  }
+
+  /* ---------- Category tabs ---------- */
+  nav.tabs{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    padding:28px clamp(20px,4vw,48px) 12px;
+  }
+
+  .tab{
+    position:relative;
+    background:var(--papel);
+    border:1px dashed var(--cuero);
+    color:var(--forja);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    letter-spacing:0.04em;
+    padding:9px 18px 9px 24px;
+    border-radius:3px;
+    cursor:pointer;
+    text-transform:uppercase;
+  }
+
+  .tab::before{
+    content:'';
+    position:absolute;
+    left:9px;
+    top:50%;
+    transform:translateY(-50%);
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:var(--cuero);
+  }
+
+  .tab[aria-pressed="true"]{
+    background:var(--bronce);
+    border-style:solid;
+    border-color:var(--bronce);
+    color:var(--papel);
+  }
+
+  .tab[aria-pressed="true"]::before{
+    background:var(--papel);
+  }
+
+  /* ---------- Catalog grid ---------- */
+  .catalog{
+    padding:18px clamp(20px,4vw,48px) 64px;
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(248px, 1fr));
+    gap:26px;
+  }
+
+  .card{
+    background:var(--papel);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:26px 20px 20px;
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+
+  .card::before{
+    /* punched hole */
+    content:'';
+    position:absolute;
+    top:-9px;
+    left:24px;
+    width:14px;
+    height:14px;
+    background:var(--maguey);
+    border:1px solid var(--cuero);
+    border-radius:50%;
+  }
+
+  /* ---------- Galería de fotos ---------- */
+  .card-gallery{
+    position:relative;
+    width:100%;
+    aspect-ratio:1/1;
+    background:var(--maguey);
+    border:1px dashed var(--line);
+    border-radius:4px;
+    overflow:hidden;
+  }
+
+  .gallery-track{
+    display:flex;
+    width:100%;
+    height:100%;
+    transition:transform 0.3s ease;
+  }
+
+  .gallery-slide{
+    flex:0 0 100%;
+    width:100%;
+    height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  .gallery-slide img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+  }
+
+  .card-icon{
+    width:48px;
+    height:48px;
+    color:var(--cuero);
+    stroke:currentColor;
+    fill:none;
+    stroke-width:2.4;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+  }
+
+  .gallery-btn{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    background:rgba(43,38,34,0.55);
+    color:#fff;
+    border:none;
+    width:28px;
+    height:28px;
+    border-radius:50%;
+    cursor:pointer;
+    font-size:14px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:2;
+    opacity:0;
+    transition:opacity 0.2s;
+  }
+
+  .card-gallery:hover .gallery-btn{opacity:1;}
+
+  .gallery-btn.prev{left:6px;}
+  .gallery-btn.next{right:6px;}
+
+  .gallery-dots{
+    position:absolute;
+    bottom:7px;
+    left:50%;
+    transform:translateX(-50%);
+    display:flex;
+    gap:5px;
+    z-index:2;
+  }
+
+  .gallery-dot{
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.5);
+    border:none;
+    cursor:pointer;
+    padding:0;
+    transition:background 0.2s;
+  }
+
+  .gallery-dot.active{background:#fff;}
+
+  /* ---------- Variantes en dos ejes ---------- */
+  .variant-group{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+  }
+
+  .variant-label-text{
+    font-size:11px;
+    color:var(--plata);
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+  }
+
+  .variant-select{
+    width:100%;
+    border:1px solid var(--line);
+    background:#fff;
+    color:var(--forja);
+    border-radius:3px;
+    padding:9px 10px;
+    font-family:'Work Sans', sans-serif;
+    font-size:13px;
+  }
+
+  .card h3{
+    font-size:17px;
+    line-height:1.3;
+  }
+
+  .card .sku{
+    color:var(--plata);
+    font-size:12px;
+    letter-spacing:0.02em;
+  }
+
+  .card-footer{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-top:auto;
+    padding-top:6px;
+  }
+
+  .price{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:18px;
+    font-weight:500;
+  }
+
+  .price small{
+    font-size:11px;
+    color:var(--plata);
+    font-weight:400;
+  }
+
+  .add-btn{
+    background:var(--oxido);
+    color:var(--papel);
+    border:none;
+    border-radius:3px;
+    padding:10px 16px;
+    font-family:'Work Sans', sans-serif;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    transition:background 0.15s ease;
+  }
+
+  .add-btn:hover{background:var(--oxido-dark);}
+
+  /* ---------- Cart drawer ---------- */
+  .overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(43,38,34,0.45);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity 0.25s ease;
+    z-index:40;
+  }
+
+  .overlay.open{opacity:1;pointer-events:auto;}
+
+  .drawer{
+    position:fixed;
+    top:0;
+    right:0;
+    height:100%;
+    width:min(380px, 92vw);
+    background:var(--papel);
+    border-left:3px solid var(--cuero);
+    transform:translateX(100%);
+    transition:transform 0.3s ease;
+    z-index:50;
+    display:flex;
+    flex-direction:column;
+  }
+
+  .drawer.open{transform:translateX(0);}
+
+  .drawer-head{
+    background:var(--forja);
+    color:var(--papel);
+    padding:20px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+
+  .drawer-head h2{font-size:18px;}
+
+  .close-btn{
+    background:transparent;
+    border:1px solid var(--bronce);
+    color:var(--papel);
+    border-radius:999px;
+    width:30px;
+    height:30px;
+    cursor:pointer;
+  }
+
+  .drawer-items{
+    flex:1;
+    overflow-y:auto;
+    padding:14px 20px;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+
+  .drawer-empty{
+    color:var(--plata);
+    font-size:14px;
+    margin-top:30px;
+    text-align:center;
+  }
+
+  .line-item{
+    border-bottom:1px dashed var(--line);
+    padding-bottom:12px;
+  }
+
+  .line-item h4{
+    font-size:14px;
+    font-weight:600;
+    margin:0;
+  }
+
+  .line-item .variant{
+    font-size:12px;
+    color:var(--plata);
+    margin:2px 0 8px;
+  }
+
+  .line-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+
+  .qty-control{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-family:'IBM Plex Mono', monospace;
+  }
+
+  .qty-control button{
+    width:24px;
+    height:24px;
+    border:1px solid var(--cuero);
+    background:#fff;
+    cursor:pointer;
+    border-radius:3px;
+  }
+
+  .remove-btn{
+    background:none;
+    border:none;
+    color:var(--oxido);
+    font-size:12px;
+    cursor:pointer;
+    text-decoration:underline;
+  }
+
+  .drawer-foot{
+    border-top:1px solid var(--line);
+    padding:18px 20px 22px;
+  }
+
+  .shipping-box{
+    border:1px dashed var(--line);
+    border-radius:4px;
+    padding:14px;
+    margin-bottom:16px;
+  }
+
+  .shipping-label{
+    display:block;
+    font-size:12px;
+    color:var(--plata);
+    margin-bottom:8px;
+  }
+
+  .shipping-row{
+    display:flex;
+    gap:8px;
+  }
+
+  .postal-input{
+    flex:1;
+    border:1px solid var(--line);
+    border-radius:3px;
+    padding:9px 10px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+  }
+
+  .quote-btn{
+    background:var(--forja);
+    color:var(--papel);
+    border:none;
+    border-radius:3px;
+    padding:9px 14px;
+    font-size:12px;
+    cursor:pointer;
+    white-space:nowrap;
+  }
+
+  .quote-btn:hover{background:#3a342e;}
+
+  .shipping-result{
+    margin:10px 0 0;
+    font-size:12px;
+    color:var(--cuero);
+    min-height:14px;
+  }
+
+  .total-row{
+    font-weight:600;
+    border-top:1px solid var(--line);
+    padding-top:10px;
+    margin-top:4px;
+  }
+
+  .subtotal-row{
+    display:flex;
+    justify-content:space-between;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:16px;
+    margin-bottom:14px;
+  }
+
+  .checkout-btn{
+    width:100%;
+    background:var(--oxido);
+    color:var(--papel);
+    border:none;
+    border-radius:3px;
+    padding:14px;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+  }
+
+  .checkout-btn:hover{background:var(--oxido-dark);}
+
+  .toast{
+    position:fixed;
+    bottom:22px;
+    left:50%;
+    transform:translate(-50%, 12px);
+    background:var(--forja);
+    color:var(--papel);
+    padding:13px 22px;
+    border-radius:4px;
+    font-size:13px;
+    border-left:3px solid var(--bronce);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity 0.25s ease, transform 0.25s ease;
+    z-index:60;
+    max-width:90vw;
+  }
+
+  .toast.show{
+    opacity:1;
+    transform:translate(-50%, 0);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="9" cy="20" r="7"/>
+      <circle cx="31" cy="20" r="7"/>
+      <path d="M16 20 L20 16 L24 20 L20 24 Z"/>
+    </svg>
+    <div class="brand-text">
+      <h1>El Freno Charro</h1>
+      <p>Talabartería y herrería charra</p>
+    </div>
+  </div>
+  <button class="cart-button" id="cartToggle" aria-haspopup="true" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 7h16l-1.5 11.5a2 2 0 0 1-2 1.5H7.5a2 2 0 0 1-2-1.5L4 7z"/>
+      <path d="M8 7V5a4 4 0 0 1 8 0v2"/>
+    </svg>
+    Carrito
+    <span class="cart-count" id="cartCount">0</span>
+  </button>
+</header>
+
+<section class="intro">
+  <p class="eyebrow">Catálogo</p>
+  <p>Piezas forjadas y trenzadas para el jinete charro — frenos, sogas y espuelas. Elige material y medida en cada pieza antes de agregarla al carrito. Esta es la vista de catálogo; el pago en línea se conecta en la siguiente fase.</p>
+</section>
+
+<nav class="tabs" id="tabs" aria-label="Filtrar por categoría">
+  <button class="tab" data-cat="todos" aria-pressed="true">Todos</button>
+  <button class="tab" data-cat="frenos" aria-pressed="false">Frenos</button>
+  <button class="tab" data-cat="sogas" aria-pressed="false">Sogas</button>
+  <button class="tab" data-cat="espuelas" aria-pressed="false">Espuelas</button>
+</nav>
+
+<main class="catalog" id="catalog" aria-live="polite"></main>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Carrito de compras">
+  <div class="drawer-head">
+    <h2>Tu carrito</h2>
+    <button class="close-btn" id="closeDrawer" aria-label="Cerrar carrito">×</button>
+  </div>
+  <div class="drawer-items" id="drawerItems">
+    <p class="drawer-empty">Aún no agregas piezas al carrito.</p>
+  </div>
+  <div class="drawer-foot">
+    <div class="shipping-box">
+      <label for="postalCode" class="shipping-label">Código postal de envío</label>
+      <div class="shipping-row">
+        <input type="text" id="postalCode" class="postal-input" placeholder="Ej. 72000" inputmode="numeric" maxlength="5">
+        <button class="quote-btn" id="quoteBtn" type="button">Cotizar envío</button>
+      </div>
+      <p class="shipping-result" id="shippingResult"></p>
+    </div>
+    <div class="subtotal-row">
+      <span>Subtotal</span>
+      <span id="subtotal">$0 MXN</span>
+    </div>
+    <div class="subtotal-row" id="shippingRow" hidden>
+      <span>Envío</span>
+      <span id="shippingLine">$0 MXN</span>
+    </div>
+    <div class="subtotal-row total-row">
+      <span>Total</span>
+      <span id="totalLine">$0 MXN</span>
+    </div>
+    <button class="checkout-btn" id="checkoutBtn">Proceder al pago</button>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const ICONS = {
+    freno: '<svg class="card-icon" viewBox="0 0 40 40"><circle cx="9" cy="20" r="7"/><circle cx="31" cy="20" r="7"/><path d="M16 20 L20 16 L24 20 L20 24 Z"/></svg>',
+    soga: '<svg class="card-icon" viewBox="0 0 40 40"><path d="M20 4 C28 4 34 10 34 18 C34 26 28 30 22 30 C17 30 13 27 13 22 C13 18 16 16 19 16 C22 16 24 18 24 21"/></svg>',
+    espuela: '<svg class="card-icon" viewBox="0 0 40 40"><path d="M6 26 C6 15 15 9 26 9"/><path d="M26 9 L34 9"/><circle cx="34" cy="9" r="3"/><path d="M34 9 L39 5 M34 9 L40 9 M34 9 L39 13"/></svg>'
+  };
+
+  /*
+    CÓMO AGREGAR FOTOS REALES
+    -------------------------------------------------------------
+    1) Pon tus fotos en una carpeta "images/" junto a este archivo
+       (o usa la URL de tu hosting/CDN si están en otro lado).
+    2) Llena el campo "image" del producto con la ruta, ejemplo:
+         image: 'images/freno-boca-recta.jpg'
+    3) Si una variante (material, color) se ve distinta a las demás,
+       agrégale su propio campo "image" — tiene prioridad sobre la
+       foto del producto. Ejemplo ya armado abajo en "fren-quijada".
+    4) Si dejas "image" vacío (''), se muestra el ícono dibujado
+       como respaldo, así nunca se ve un hueco roto.
+    Tamaño recomendado: ~800px de ancho, JPG o WebP, menos de 200KB
+    para que la página cargue rápido.
+  */
+  /*
+    ESTRUCTURA DE PRODUCTOS — GUÍA RÁPIDA
+    ─────────────────────────────────────────────────────────────────
+    images: array de hasta 3 rutas de fotos. Mientras esté vacío
+            se muestra el ícono dibujado. Ejemplo:
+            images: ['images/freno-recta-1.jpg','images/freno-recta-2.jpg']
+
+    Para productos SIN ejes separados (p. ej. sogas, espuelas):
+      variantAxes: null
+      variants: [{label, sku, price, images?}]
+
+    Para productos CON ejes separados (p. ej. frenos con material Y medida):
+      variantAxes: { axis1: {label, values}, axis2: {label, values} }
+      variants: matriz plana con todas las combinaciones posibles.
+        Si una combinación no existe, ponla con available:false.
+      Cada variante puede tener su propio array "images" que sobreescribe
+      las del producto cuando esa combinación está seleccionada.
+    ─────────────────────────────────────────────────────────────────
+  */
+  const PRODUCTS = [
+    {
+      id:'fren-recta', name:'Freno Boca Recta', cat:'frenos', icon:'freno',
+      images:['','',''], weightKg:0.8,
+      variantAxes:{
+        axis1:{ label:'Material', values:['Acero inox','Nickel plateado'] },
+        axis2:{ label:'Medida de bocado', values:['4.5"','5.0"','5.5"'] }
+      },
+      variants:[
+        {a1:'Acero inox',    a2:'4.5"', sku:'FREN-ACE-4.5', price:850,  available:true,  images:['','','']},
+        {a1:'Acero inox',    a2:'5.0"', sku:'FREN-ACE-5.0', price:870,  available:true,  images:['','','']},
+        {a1:'Acero inox',    a2:'5.5"', sku:'FREN-ACE-5.5', price:890,  available:true,  images:['','','']},
+        {a1:'Nickel plateado',a2:'4.5"',sku:'FREN-NIK-4.5', price:960,  available:false, images:['','','']},
+        {a1:'Nickel plateado',a2:'5.0"',sku:'FREN-NIK-5.0', price:980,  available:true,  images:['','','']},
+        {a1:'Nickel plateado',a2:'5.5"',sku:'FREN-NIK-5.5', price:1000, available:false, images:['','','']},
+      ]
+    },
+    {
+      id:'fren-quijada', name:'Freno Quijada Alta Grabado', cat:'frenos', icon:'freno',
+      images:['','',''], weightKg:0.8,
+      variantAxes:{
+        axis1:{ label:'Material', values:['Bronce','Plata'] },
+        axis2:{ label:'Medida de bocado', values:['5.0"','5.5"','6.0"'] }
+      },
+      variants:[
+        {a1:'Bronce', a2:'5.0"', sku:'FREN-BRO-5.0', price:1150, available:false, images:['','','']},
+        {a1:'Bronce', a2:'5.5"', sku:'FREN-BRO-5.5', price:1200, available:true,  images:['','','']},
+        {a1:'Bronce', a2:'6.0"', sku:'FREN-BRO-6.0', price:1250, available:false, images:['','','']},
+        {a1:'Plata',  a2:'5.0"', sku:'FREN-PLA-5.0', price:1800, available:false, images:['','','']},
+        {a1:'Plata',  a2:'5.5"', sku:'FREN-PLA-5.5', price:1850, available:true,  images:['','','']},
+        {a1:'Plata',  a2:'6.0"', sku:'FREN-PLA-6.0', price:1890, available:true,  images:['','','']},
+      ]
+    },
+    {
+      id:'fren-mecanico', name:'Freno Mecánico Pateado', cat:'frenos', icon:'freno',
+      images:['','',''], weightKg:0.8,
+      variantAxes:{
+        axis1:{ label:'Material', values:['Acero inox','Bronce'] },
+        axis2:{ label:'Medida de bocado', values:['4.5"','5.0"','5.5"'] }
+      },
+      variants:[
+        {a1:'Acero inox', a2:'4.5"', sku:'FREN-MEC-ACE-4.5', price:960,  available:false, images:['','','']},
+        {a1:'Acero inox', a2:'5.0"', sku:'FREN-MEC-ACE-5.0', price:980,  available:true,  images:['','','']},
+        {a1:'Acero inox', a2:'5.5"', sku:'FREN-MEC-ACE-5.5', price:1000, available:false, images:['','','']},
+        {a1:'Bronce',     a2:'4.5"', sku:'FREN-MEC-BRO-4.5', price:1050, available:false, images:['','','']},
+        {a1:'Bronce',     a2:'5.0"', sku:'FREN-MEC-BRO-5.0', price:1080, available:false, images:['','','']},
+        {a1:'Bronce',     a2:'5.5"', sku:'FREN-MEC-BRO-5.5', price:1100, available:true,  images:['','','']},
+      ]
+    },
+    {
+      id:'soga-maguey', name:'Soga de Maguey', cat:'sogas', icon:'soga',
+      images:['','',''], weightKg:0.5, variantAxes:null,
+      variants:[
+        {label:'25 pies', sku:'SOGA-MAG-25', price:580},
+        {label:'30 pies', sku:'SOGA-MAG-30', price:650},
+        {label:'35 pies', sku:'SOGA-MAG-35', price:720}
+      ]
+    },
+    {
+      id:'soga-nylon', name:'Soga de Nylon Trenzada', cat:'sogas', icon:'soga',
+      images:['','',''], weightKg:0.5, variantAxes:null,
+      variants:[
+        {label:'30 pies', sku:'SOGA-NYL-30', price:420},
+        {label:'35 pies', sku:'SOGA-NYL-35', price:480},
+        {label:'40 pies', sku:'SOGA-NYL-40', price:540}
+      ]
+    },
+    {
+      id:'soga-cuero', name:'Soga de Cuero Trenzado', cat:'sogas', icon:'soga',
+      images:['','',''], weightKg:0.5, variantAxes:null,
+      variants:[
+        {label:'20 pies', sku:'SOGA-CUE-20', price:850},
+        {label:'25 pies', sku:'SOGA-CUE-25', price:920}
+      ]
+    },
+    {
+      id:'esp-lisas', name:'Espuelas Lisas', cat:'espuelas', icon:'espuela',
+      images:['','',''], weightKg:0.3, variantAxes:null,
+      variants:[
+        {label:'Acero · Mediana', sku:'ESP-ACE-M', price:650},
+        {label:'Bronce · Mediana', sku:'ESP-BRO-M', price:780},
+        {label:'Acero · Grande',  sku:'ESP-ACE-G', price:680}
+      ]
+    },
+    {
+      id:'esp-grabadas', name:'Espuelas Grabadas con Rosetón', cat:'espuelas', icon:'espuela',
+      images:['','',''], weightKg:0.3, variantAxes:null,
+      variants:[
+        {label:'Acero · Mediana', sku:'ESP-GRA-ACE-M', price:890},
+        {label:'Plata · Mediana', sku:'ESP-GRA-PLA-M', price:1850}
+      ]
+    },
+    {
+      id:'esp-turquesa', name:'Espuelas con Incrustación de Turquesa', cat:'espuelas', icon:'espuela',
+      images:['','',''], weightKg:0.3, variantAxes:null,
+      variants:[
+        {label:'Plata · Mediana', sku:'ESP-TUR-PLA-M', price:2200}
+      ]
+    }
+  ];
+
+  // Cambia esto por la URL de tu backend cuando lo despliegues
+  // (por ejemplo: https://el-freno-charro-api.onrender.com)
+  const API_BASE_URL = 'http://localhost:4000';
+
+  let activeCat = 'todos';
+  let cart = []; // {key, productName, variantLabel, sku, price, qty, weightKg}
+  let shippingCost = 0;
+  let shippingQuoted = false;
+
+  const catalogEl = document.getElementById('catalog');
+  const tabsEl = document.getElementById('tabs');
+  const cartCountEl = document.getElementById('cartCount');
+  const drawerItemsEl = document.getElementById('drawerItems');
+  const subtotalEl = document.getElementById('subtotal');
+  const shippingRow = document.getElementById('shippingRow');
+  const shippingLine = document.getElementById('shippingLine');
+  const totalLine = document.getElementById('totalLine');
+  const postalInput = document.getElementById('postalCode');
+  const shippingResult = document.getElementById('shippingResult');
+  const overlay = document.getElementById('overlay');
+  const drawer = document.getElementById('drawer');
+  const toast = document.getElementById('toast');
+
+  function money(n){
+    return '$' + n.toLocaleString('es-MX') + ' MXN';
+  }
+
+  // ── Galería ─────────────────────────────────────────────────────
+  const galleryState = {}; // {productId: currentSlideIndex}
+
+  function galleryMarkup(productId, images){
+    const slides = images.filter(Boolean);
+    if(slides.length === 0) return `<div class="gallery-slide">${ICONS[PRODUCTS.find(p=>p.id===productId).icon]}</div>`;
+    const slideHtml = slides.map(src =>
+      `<div class="gallery-slide"><img src="${src}" alt="" loading="lazy"></div>`
+    ).join('');
+    const dots = slides.length > 1 ? `
+      <div class="gallery-dots">
+        ${slides.map((_,i) => `<button class="gallery-dot${i===0?' active':''}" data-gallery="${productId}" data-dot="${i}" aria-label="Foto ${i+1}"></button>`).join('')}
+      </div>` : '';
+    const arrows = slides.length > 1 ? `
+      <button class="gallery-btn prev" data-gallery="${productId}" data-dir="-1" aria-label="Anterior">‹</button>
+      <button class="gallery-btn next" data-gallery="${productId}" data-dir="1" aria-label="Siguiente">›</button>` : '';
+    galleryState[productId] = 0;
+    return `<div class="gallery-track" id="gtrack-${productId}">${slideHtml}</div>${arrows}${dots}`;
+  }
+
+  function setGallerySlide(productId, idx, images){
+    const slides = images.filter(Boolean);
+    if(slides.length === 0) return;
+    idx = (idx + slides.length) % slides.length;
+    galleryState[productId] = idx;
+    const track = document.getElementById(`gtrack-${productId}`);
+    if(track) track.style.transform = `translateX(-${idx * 100}%)`;
+    document.querySelectorAll(`.gallery-dot[data-gallery="${productId}"]`).forEach((dot, i) => {
+      dot.classList.toggle('active', i === idx);
+    });
+  }
+
+  // ── Variantes de dos ejes (material + medida) ────────────────────
+  function getAxisVariant(productId){
+    const a1El = document.getElementById(`axis1-${productId}`);
+    const a2El = document.getElementById(`axis2-${productId}`);
+    if(!a1El || !a2El) return null;
+    return PRODUCTS.find(p=>p.id===productId).variants.find(
+      v => v.a1 === a1El.value && v.a2 === a2El.value
+    ) || null;
+  }
+
+  function updateAxisVariant(productId){
+    const p = PRODUCTS.find(x=>x.id===productId);
+    const v = getAxisVariant(productId);
+    const priceEl = document.getElementById(`price-${productId}`);
+    const addBtn = document.querySelector(`.add-btn[data-product="${productId}"]`);
+    const gallery = document.getElementById(`gallery-${productId}`);
+
+    if(v && v.available){
+      if(priceEl) priceEl.textContent = money(v.price);
+      if(addBtn){ addBtn.disabled = false; addBtn.textContent = 'Agregar'; }
+      const imgs = (v.images && v.images.some(Boolean)) ? v.images : p.images;
+      if(gallery) gallery.innerHTML = galleryMarkup(productId, imgs);
+    } else {
+      if(priceEl) priceEl.textContent = '—';
+      if(addBtn){ addBtn.disabled = true; addBtn.textContent = 'No disponible'; }
+    }
+  }
+
+  // ── Render del catálogo ──────────────────────────────────────────
+  function renderCatalog(){
+    const list = activeCat === 'todos' ? PRODUCTS : PRODUCTS.filter(p => p.cat === activeCat);
+    catalogEl.innerHTML = list.map(p => {
+      const galleryHtml = galleryMarkup(p.id, p.images);
+      let variantHtml = '';
+
+      if(p.variantAxes){
+        // Dos selectores independientes
+        const opts1 = p.variantAxes.axis1.values.map(v => `<option value="${v}">${v}</option>`).join('');
+        const opts2 = p.variantAxes.axis2.values.map(v => `<option value="${v}">${v}</option>`).join('');
+        const firstAvail = p.variants.find(v=>v.available);
+        variantHtml = `
+          <div class="variant-group">
+            <label class="variant-label-text" for="axis1-${p.id}">${p.variantAxes.axis1.label}</label>
+            <select class="variant-select" id="axis1-${p.id}" data-axis="1" data-product="${p.id}">
+              ${opts1}
+            </select>
+          </div>
+          <div class="variant-group">
+            <label class="variant-label-text" for="axis2-${p.id}">${p.variantAxes.axis2.label}</label>
+            <select class="variant-select" id="axis2-${p.id}" data-axis="2" data-product="${p.id}">
+              ${opts2}
+            </select>
+          </div>`;
+        // Precio inicial
+        const initPrice = firstAvail ? money(firstAvail.price) : '—';
+        return `
+          <article class="card">
+            <div class="card-gallery" id="gallery-${p.id}">${galleryHtml}</div>
+            <h3>${p.name}</h3>
+            <p class="sku mono">${p.id.toUpperCase()}</p>
+            ${variantHtml}
+            <div class="card-footer">
+              <span class="price" id="price-${p.id}">${initPrice}</span>
+              <button class="add-btn" data-product="${p.id}"${firstAvail?'':' disabled'}>Agregar</button>
+            </div>
+          </article>`;
+      } else {
+        // Selector simple (sogas, espuelas)
+        const options = p.variants.map((v,i) => `<option value="${i}">${v.label} — ${money(v.price)}</option>`).join('');
+        return `
+          <article class="card">
+            <div class="card-gallery" id="gallery-${p.id}">${galleryHtml}</div>
+            <h3>${p.name}</h3>
+            <p class="sku mono">${p.id.toUpperCase()}</p>
+            <div class="variant-group">
+              <label class="variant-label-text" for="sel-${p.id}">Variante</label>
+              <select class="variant-select" id="sel-${p.id}" data-product="${p.id}">${options}</select>
+            </div>
+            <div class="card-footer">
+              <span class="price" id="price-${p.id}">${money(p.variants[0].price)}</span>
+              <button class="add-btn" data-product="${p.id}">Agregar</button>
+            </div>
+          </article>`;
+      }
+    }).join('');
+  }
+
+  function getSimpleVariantIndex(productId){
+    const sel = document.getElementById(`sel-${productId}`);
+    return sel ? parseInt(sel.value, 10) : 0;
+  }
+
+  // ── Eventos del catálogo ─────────────────────────────────────────
+  catalogEl.addEventListener('change', (e) => {
+    const el = e.target;
+    if(!el.matches('.variant-select')) return;
+    const id = el.dataset.product;
+    const p = PRODUCTS.find(x=>x.id===id);
+
+    if(p.variantAxes && el.dataset.axis){
+      updateAxisVariant(id);
+    } else {
+      // selector simple
+      const idx = parseInt(el.value, 10);
+      const v = p.variants[idx];
+      document.getElementById(`price-${id}`).textContent = money(v.price);
+      const imgs = (v.images && v.images.some(Boolean)) ? v.images : p.images;
+      document.getElementById(`gallery-${id}`).innerHTML = galleryMarkup(id, imgs);
+    }
+  });
+
+  // Flechas y puntos de la galería
+  catalogEl.addEventListener('click', (e) => {
+    // galería
+    const gallBtn = e.target.closest('[data-gallery]');
+    if(gallBtn && (gallBtn.dataset.dir || gallBtn.dataset.dot !== undefined)){
+      const pid = gallBtn.dataset.gallery;
+      const p = PRODUCTS.find(x=>x.id===pid);
+      let imgs = p.images;
+      if(p.variantAxes){
+        const v = getAxisVariant(pid);
+        if(v && v.images && v.images.some(Boolean)) imgs = v.images;
+      } else {
+        const idx = getSimpleVariantIndex(pid);
+        const v = p.variants[idx];
+        if(v && v.images && v.images.some(Boolean)) imgs = v.images;
+      }
+      const slides = imgs.filter(Boolean);
+      if(gallBtn.dataset.dir !== undefined){
+        setGallerySlide(pid, (galleryState[pid]||0) + parseInt(gallBtn.dataset.dir), imgs);
+      } else {
+        setGallerySlide(pid, parseInt(gallBtn.dataset.dot), imgs);
+      }
+      return;
+    }
+
+    // agregar al carrito
+    if(!e.target.matches('.add-btn')) return;
+    const id = e.target.dataset.product;
+    const p = PRODUCTS.find(x=>x.id===id);
+    if(p.variantAxes){
+      const v = getAxisVariant(id);
+      if(!v || !v.available){ showToast('Esa combinación no está disponible.'); return; }
+      addToCart(p, { label:`${v.a1} · ${v.a2}`, sku:v.sku, price:v.price }, v);
+    } else {
+      const idx = getSimpleVariantIndex(id);
+      const v = p.variants[idx];
+      addToCart(p, { label:v.label, sku:v.sku, price:v.price }, v);
+    }
+  });
+
+  function addToCart(product, variant){
+    const key = product.id + '::' + variant.sku;
+    const existing = cart.find(item => item.key === key);
+    if(existing){
+      existing.qty += 1;
+    } else {
+      cart.push({
+        key,
+        productName: product.name,
+        variantLabel: variant.label,
+        sku: variant.sku,
+        price: variant.price,
+        qty: 1,
+        weightKg: product.weightKg
+      });
+    }
+    shippingQuoted = false;
+    shippingCost = 0;
+    renderCart();
+    showToast(`${product.name} agregado al carrito.`);
+  }
+
+  function changeQty(key, delta){
+    const item = cart.find(i => i.key === key);
+    if(!item) return;
+    item.qty += delta;
+    if(item.qty <= 0){
+      cart = cart.filter(i => i.key !== key);
+    }
+    shippingQuoted = false;
+    shippingCost = 0;
+    renderCart();
+  }
+
+  function removeItem(key){
+    cart = cart.filter(i => i.key !== key);
+    shippingQuoted = false;
+    shippingCost = 0;
+    renderCart();
+  }
+
+  function renderCart(){
+    const totalQty = cart.reduce((sum,i) => sum + i.qty, 0);
+    cartCountEl.textContent = totalQty;
+
+    if(cart.length === 0){
+      drawerItemsEl.innerHTML = '<p class="drawer-empty">Aún no agregas piezas al carrito.</p>';
+    } else {
+      drawerItemsEl.innerHTML = cart.map(item => `
+        <div class="line-item">
+          <h4>${item.productName}</h4>
+          <p class="variant mono">${item.variantLabel} · ${item.sku}</p>
+          <div class="line-row">
+            <div class="qty-control">
+              <button data-action="dec" data-key="${item.key}" aria-label="Disminuir cantidad">−</button>
+              <span>${item.qty}</span>
+              <button data-action="inc" data-key="${item.key}" aria-label="Aumentar cantidad">+</button>
+            </div>
+            <span class="mono">${money(item.price * item.qty)}</span>
+          </div>
+          <button class="remove-btn" data-action="remove" data-key="${item.key}">Quitar</button>
+        </div>
+      `).join('');
+    }
+
+    const subtotal = cart.reduce((sum,i) => sum + i.price * i.qty, 0);
+    subtotalEl.textContent = money(subtotal);
+
+    shippingRow.hidden = !shippingQuoted;
+    shippingLine.textContent = money(shippingCost);
+    totalLine.textContent = money(subtotal + (shippingQuoted ? shippingCost : 0));
+
+    if(!shippingQuoted){
+      shippingResult.textContent = cart.length ? 'Ingresa tu código postal y cotiza el envío antes de pagar.' : '';
+    }
+  }
+
+  function totalWeight(){
+    return cart.reduce((sum,i) => sum + (i.weightKg || 0.5) * i.qty, 0);
+  }
+
+  document.getElementById('quoteBtn').addEventListener('click', async () => {
+    const postalCode = postalInput.value.trim();
+    if(cart.length === 0){
+      showToast('Agrega piezas al carrito antes de cotizar el envío.');
+      return;
+    }
+    if(!/^\d{4,5}$/.test(postalCode)){
+      shippingResult.textContent = 'Ingresa un código postal válido (4-5 dígitos).';
+      return;
+    }
+
+    shippingResult.textContent = 'Cotizando…';
+    try{
+      const res = await fetch(`${API_BASE_URL}/api/shipping/quote`, {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ postalCode, weightKg: totalWeight() })
+      });
+      if(!res.ok) throw new Error('Respuesta no válida del servidor');
+      const data = await res.json();
+      shippingCost = data.estimatedCost;
+      shippingQuoted = true;
+      shippingResult.textContent = `${data.carrier} · entrega estimada ${data.etaDays} días.`;
+      renderCart();
+    } catch(err){
+      console.error(err);
+      shippingResult.textContent = 'No se pudo cotizar el envío. Revisa que el backend esté corriendo.';
+    }
+  });
+
+  drawerItemsEl.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-action]');
+    if(!btn) return;
+    const key = btn.dataset.key;
+    if(btn.dataset.action === 'inc') changeQty(key, 1);
+    if(btn.dataset.action === 'dec') changeQty(key, -1);
+    if(btn.dataset.action === 'remove') removeItem(key);
+  });
+
+  tabsEl.addEventListener('click', (e) => {
+    if(!e.target.matches('.tab')) return;
+    activeCat = e.target.dataset.cat;
+    [...tabsEl.children].forEach(t => t.setAttribute('aria-pressed', t === e.target ? 'true' : 'false'));
+    renderCatalog();
+  });
+
+  const cartToggle = document.getElementById('cartToggle');
+  const closeDrawer = document.getElementById('closeDrawer');
+
+  function openDrawer(){
+    drawer.classList.add('open');
+    overlay.classList.add('open');
+    cartToggle.setAttribute('aria-expanded','true');
+  }
+  function closeDrawerFn(){
+    drawer.classList.remove('open');
+    overlay.classList.remove('open');
+    cartToggle.setAttribute('aria-expanded','false');
+  }
+
+  cartToggle.addEventListener('click', openDrawer);
+  closeDrawer.addEventListener('click', closeDrawerFn);
+  overlay.addEventListener('click', closeDrawerFn);
+
+  const checkoutBtn = document.getElementById('checkoutBtn');
+
+  checkoutBtn.addEventListener('click', async () => {
+    if(cart.length === 0){
+      showToast('Agrega al menos una pieza antes de continuar.');
+      return;
+    }
+    if(!shippingQuoted){
+      showToast('Cotiza el envío con tu código postal antes de pagar.');
+      return;
+    }
+
+    checkoutBtn.disabled = true;
+    checkoutBtn.textContent = 'Conectando con Mercado Pago…';
+
+    try{
+      const res = await fetch(`${API_BASE_URL}/api/checkout/create-preference`, {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ items: cart, shippingCost })
+      });
+      if(!res.ok) throw new Error('No se pudo crear la preferencia de pago');
+      const data = await res.json();
+      window.location.href = data.checkoutUrl;
+    } catch(err){
+      console.error(err);
+      showToast('No se pudo iniciar el pago. Revisa que el backend esté corriendo y tenga tu MP_ACCESS_TOKEN.');
+      checkoutBtn.disabled = false;
+      checkoutBtn.textContent = 'Proceder al pago';
+    }
+  });
+
+  let toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+  }
+
+  renderCatalog();
+  renderCart();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pago recibido — El Freno Charro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;800&family=Work+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --forja:#2b2622;
+    --cuero:#7a4b26;
+    --maguey:#efe6d2;
+    --papel:#fbf7ee;
+    --oxido:#8c2f1e;
+    --bronce:#9c7a3c;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    min-height:100vh;
+    background:var(--maguey);
+    color:var(--forja);
+    font-family:'Work Sans', sans-serif;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+  }
+  .panel{
+    background:var(--papel);
+    border:1px solid #d8cdb4;
+    border-top:4px solid var(--oxido);
+    border-radius:4px;
+    padding:40px 32px;
+    max-width:420px;
+    text-align:center;
+  }
+  .check{
+    width:54px;
+    height:54px;
+    margin:0 auto 18px;
+    border-radius:50%;
+    background:var(--bronce);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .check svg{width:26px;height:26px;color:var(--papel);}
+  h1{
+    font-family:'Bitter', serif;
+    font-size:24px;
+    margin:0 0 10px;
+  }
+  p{
+    line-height:1.6;
+    color:#564a3c;
+    margin:0 0 8px;
+  }
+  .ref{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--cuero);
+    margin-top:18px;
+  }
+  a.back{
+    display:inline-block;
+    margin-top:22px;
+    color:var(--oxido);
+    font-size:14px;
+    text-decoration:underline;
+  }
+</style>
+</head>
+<body>
+  <div class="panel">
+    <div class="check">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <h1>¡Gracias por tu compra!</h1>
+    <p>Tu pago fue recibido. Te avisaremos por correo o WhatsApp en cuanto tu pedido salga rumbo a la paquetería.</p>
+    <p id="orderRef" class="ref"></p>
+    <a class="back" href="index.html">Volver al catálogo</a>
+  </div>
+  <script>
+    // Mercado Pago agrega parámetros como payment_id en la URL de retorno.
+    const params = new URLSearchParams(window.location.search);
+    const paymentId = params.get('payment_id') || params.get('collection_id');
+    if(paymentId){
+      document.getElementById('orderRef').textContent = 'Referencia de pago: ' + paymentId;
+    }
+  </script>
+</body>
+</html>
